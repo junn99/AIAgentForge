@@ -31,3 +31,10 @@ class DashboardState(BaseState):
                 "role": "신규 사용자",
             }
         )
+
+    @rx.var
+    def total_users(self) -> int:
+        """
+        사용자 리스트의 길이를 반환하는 계산 변수.
+        """
+        return len(self.users)

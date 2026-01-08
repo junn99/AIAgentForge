@@ -5,6 +5,7 @@ state 모듈에서 DashboardState를 가져와서, 그 안에 담긴 데이터�
 핵심 원칙 -> UI = f(State), UI는 상태에 대한 함수
 """
 import reflex as rx
+import reflex_chakra as rc
 from AIAgentForge.state.dashboard_state import DashboardState
 
 def dashboard_page() -> rx.Component:
@@ -13,6 +14,11 @@ def dashboard_page() -> rx.Component:
     """
     return rx.vstack(
         rx.heading("사용자 대시보드", size="8"),
+        # 총 사용자 수를 표시하는 스탯 컴포넌트 추가
+        rc.stat(
+            rc.stat_label("총 사용지"),
+            rc.stat_number(f"{DashboardState.total_users} 명"),
+        ),
         rx.table.root(
             rx.table.header(
                 rx.table.row(
@@ -35,6 +41,18 @@ def dashboard_page() -> rx.Component:
             ),
         ),
         rx.divider(),
+        # 막대 차트 추가
+        rx.recharts.bar_chart(
+            rx.recharts.bar(
+                data_key="age", stroke="#8884d8", fill="#8884d8"
+            ),
+            rx.recharts.x_axis(data_key="name"),
+            rx.recharts.y_axis(),
+            data=DashboardState.users, # 테이블과 동일한 상태 사용.
+            height=300,
+            width="100%",
+        ),
+
         # 폼 컴포넌트로 상호작용 부분을 감싸고 이벤트 핸들러 연결.
         rx.form(
             rx.hstack(
