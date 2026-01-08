@@ -1,3 +1,4 @@
+import reflex as rx
 from AIAgentForge.state.base import BaseState
 
 class DashboardState(BaseState):
@@ -13,3 +14,20 @@ class DashboardState(BaseState):
         {"name": "존 도", "age": 30, "role": "개발자"},
         {"name": "제인 도", "age": 28, "role": "디자이너"},
     ]
+
+    def add_user(self, form_data: dict):
+        """
+        폼 데이터로부터 새로운 사용자를 추가하는 이벤트 핸들러.
+        """
+        # 간단한 유효성 검사
+        if not form_data.get("name") or not form_data.get("age"):
+            return rx.window_alert("이름과 나이는 비워둘 수 없습니다.")
+        
+        # 상태 업데이트
+        self.users.append(
+            {
+                "name": form_data["name"],
+                "age": int(form_data["age"]),
+                "role": "신규 사용자",
+            }
+        )

@@ -35,11 +35,18 @@ def dashboard_page() -> rx.Component:
             ),
         ),
         rx.divider(),
-        rx.hstack(
-            rx.input(placeholder="이름", name="name"),
-            rx.input(placeholder="나이", name="age", type="number"),
-            rx.button("사용자 추가"),
-            justify="center",
+        # 폼 컴포넌트로 상호작용 부분을 감싸고 이벤트 핸들러 연결.
+        rx.form(
+            rx.hstack(
+                rx.input(placeholder="이름", name="name", required=True),
+                rx.input(placeholder="나이", name="age", type="number", required=True),
+                rx.button("사용자 추가", type="submit"),
+                justify="center",
+            ),
+            # 폼이 제출될 때, ~메서드를 호출하도록 Reflex에 지시.
+            on_submit=DashboardState.add_user,
+            # 제출 후 입력 필드를 자동으로 비워줌.
+            reset_on_submit=True,
         ),
         spacing="5",
         align="center",
